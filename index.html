@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九九乘法 星際挑戰</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景粒子特效容器 -->
+    <div id="particles-js" class="background-particles"></div>
+
+    <div class="game-container">
+        <!-- 標題與選單畫面 -->
+        <main id="menu-screen" class="screen active">
+            <div class="title-container">
+                <h1 class="glitch" data-text="9x9 星際挑戰">9x9 星際挑戰</h1>
+                <p class="subtitle">專為高年級設計的極速乘法測驗</p>
+            </div>
+            
+            <div class="mode-selection">
+                <button class="btn mode-btn neon-blue" data-mode="time-attack">
+                    <span class="icon">⏱️</span>
+                    <div class="btn-text">
+                        <h3>極速挑戰</h3>
+                        <p>60秒極限答題，連擊加倍！</p>
+                    </div>
+                </button>
+                <button class="btn mode-btn neon-red" data-mode="survival">
+                    <span class="icon">❤️</span>
+                    <div class="btn-text">
+                        <h3>生存防衛戰</h3>
+                        <p>3顆生命值，題目逐漸逼近！</p>
+                    </div>
+                </button>
+                <button class="btn mode-btn neon-purple" data-mode="reverse">
+                    <span class="icon">🧩</span>
+                    <div class="btn-text">
+                        <h3>逆向破解</h3>
+                        <p>找出對應答案的乘法算式！</p>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- 遊戲畫面 -->
+        <main id="game-screen" class="screen">
+            <!-- 遊戲狀態列 (分數、時間、生命) -->
+            <header class="game-hud">
+                <div class="hud-item score-container">
+                    <span class="label">SCORE</span>
+                    <span id="score" class="value">0</span>
+                    <div id="combo-display" class="combo hidden">x<span id="combo-multiplier">1</span> COMBO!</div>
+                </div>
+                <div class="hud-item center-hud">
+                    <span id="time-display" class="time">60.0</span>
+                    <div id="lives-display" class="lives hidden">❤️❤️❤️</div>
+                </div>
+                <button id="quit-btn" class="btn small-btn">放棄</button>
+            </header>
+
+            <!-- 題目區域 -->
+            <div class="question-container">
+                <div id="question" class="question-text">3 x 4 = ?</div>
+            </div>
+
+            <!-- 選項區域 (逆向破解模式使用或選擇題) -->
+            <div id="options-container" class="options-grid">
+                <button class="btn option-btn">12</button>
+                <button class="btn option-btn">14</button>
+                <button class="btn option-btn">16</button>
+                <button class="btn option-btn">18</button>
+            </div>
+            
+            <!-- 數字鍵盤 (極速與防衛模式使用) -->
+            <div id="numpad-container" class="numpad-grid hidden">
+                <button class="btn num-btn">1</button>
+                <button class="btn num-btn">2</button>
+                <button class="btn num-btn">3</button>
+                <button class="btn num-btn">4</button>
+                <button class="btn num-btn">5</button>
+                <button class="btn num-btn">6</button>
+                <button class="btn num-btn">7</button>
+                <button class="btn num-btn">8</button>
+                <button class="btn num-btn">9</button>
+                <button class="btn num-btn btn-clear">AC</button>
+                <button class="btn num-btn">0</button>
+                <button class="btn num-btn btn-submit">OK</button>
+            </div>
+            
+            <!-- 輸入顯示框 (給數字鍵盤用) -->
+            <div id="input-display-container" class="hidden">
+                 <div id="user-input-display" class="input-display"></div>
+            </div>
+        </main>
+
+        <!-- 結算畫面 -->
+        <main id="result-screen" class="screen">
+            <h2 class="result-title">MISSION COMPLETE</h2>
+            <div class="stats-card">
+                <div class="stat-row">
+                    <span>最終分數</span>
+                    <span id="final-score" class="stat-value highlight">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>最高連擊</span>
+                    <span id="max-combo" class="stat-value">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>正確率</span>
+                    <span id="accuracy" class="stat-value">0%</span>
+                </div>
+            </div>
+            <div class="high-score-notify hidden" id="high-score-notify">
+                🌟 新紀錄 🌟
+            </div>
+            <button id="restart-btn" class="btn primary-btn neon-blue">再來一次</button>
+            <button id="back-menu-btn" class="btn secondary-btn">回主選單</button>
+        </main>
+    </div>
+
+    <!-- 答對答錯視覺特效覆蓋層 -->
+    <div id="feedback-overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
